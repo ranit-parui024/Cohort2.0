@@ -16,7 +16,7 @@ body {
   height: 3vw;
   width: 3vw;
   border-radius: 50%;
-  border: 0.8px solid rgb(161, 160, 160);
+  border: 0.2vw solid rgb(161, 160, 160);
   mix-blend-mode: difference;
   position: fixed;
   z-index: 9999;
@@ -91,14 +91,19 @@ body {
     opacity: 1;
   }
 }
+body {
+  overflow-x: hidden;
+}
+
 #main {
   position: relative;
-  background-color: #0b0b0b;
+  background-color: #212020;
 }
 #main #page1 {
   height: 100vh;
   width: 100%;
   background-color: #212020;
+  position: relative;
 }
 #main #page1 #nav {
   padding: 2vw 6vw;
@@ -119,6 +124,17 @@ body {
   font-size: 1.1rem;
   font-weight: 500;
 }
+#main #page1 #index1 {
+  width: -moz-fit-content;
+  width: fit-content;
+  position: absolute;
+  left: 20%;
+}
+#main #page1 #index1 h4 {
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 500;
+}
 #main #page1 .intro-lines {
   width: -moz-fit-content;
   width: fit-content;
@@ -126,14 +142,15 @@ body {
   height: fit-content;
   margin-left: 30vw;
   line-height: 6.4vw;
-  overflow: hidden;
+  overflow-y: hidden;
   display: flex;
   align-items: center;
   position: relative;
   z-index: 9999;
+  overflow-x: visible;
 }
 #main #page1 .intro-lines:nth-child(2) {
-  margin-top: 10vh;
+  margin-top: 18vh;
 }
 #main #page1 .intro-lines h1,
 #main #page1 .intro-lines h2 {
@@ -142,15 +159,19 @@ body {
   font-weight: bolder;
 }
 #main #page1 .intro-lines h2 {
+  font-size: 4.7rem;
+  text-transform: uppercase;
+  font-weight: 600;
   border-bottom: 0.5vw solid white;
   padding-bottom: 0.4vw;
   line-height: 7vw;
-  font-weight: 600;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  z-index: 999999;
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease, border-color 0.3s ease;
 }
 #main #page1 .intro-lines h2:hover {
-  -webkit-text-stroke: 0.5px #fff;
+  -webkit-text-stroke: 0.03vw #fff;
   color: transparent;
+  font-weight: 500;
   border-bottom-color: transparent;
 }
 #main #page2 {
@@ -208,6 +229,7 @@ body {
   background-color: #212020;
   position: relative;
   padding-top: 5vh;
+  padding-left: 2vw;
 }
 #main #page4 #page4-content {
   width: 72vw;
@@ -217,6 +239,14 @@ body {
 #main #page4 #page4-content h1 {
   font-size: 7vw;
   text-transform: uppercase;
+}
+#main #page4 #page4-content h1::before {
+  content: "03";
+  position: absolute;
+  font-weight: 500;
+  font-size: 3rem;
+  left: -13%;
+  font-style: italic;
 }
 #main #page4 #page4-content .underline {
   height: 2px;
@@ -264,8 +294,122 @@ body {
   font-size: 0.8vw;
 }
 #main #page5 {
-  min-height: 100vh;
+  min-height: 90vh;
   width: 100%;
-  background-color: black;
+  background-color: #212020;
   position: relative;
+}
+#main #page5 .marquee {
+  width: 100%;
+  overflow: hidden;
+}
+#main #page5 .marquee .elem {
+  display: flex;
+  width: -moz-max-content;
+  width: max-content;
+  flex-shrink: 0;
+  animation: scrollAnime 15s linear infinite;
+  will-change: transform;
+  margin-bottom: 1vw;
+}
+#main #page5 .marquee .elem h1 {
+  white-space: nowrap;
+  font-size: 7vw;
+  -webkit-text-stroke: 0.03vw #fff;
+  color: transparent;
+  font-weight: 500;
+  text-transform: uppercase;
+  display: block;
+  flex-shrink: 0;
+  margin: 0;
+  padding-right: 2vw;
+}
+#main #page5 .marquee .elem h1 span {
+  font-style: italic;
+  -webkit-text-stroke: 0.03vw #fff;
+  color: transparent;
+  font-weight: 500;
+}
+#main #page5 .marquee .elem2 {
+  display: flex;
+  width: -moz-max-content;
+  width: max-content;
+  flex-shrink: 0;
+  animation: scrollAnime 15s linear infinite;
+  animation-direction: reverse;
+  will-change: transform;
+  margin-bottom: 1vw;
+}
+#main #page5 .marquee .elem2 h1 {
+  white-space: nowrap;
+  font-size: 7vw;
+  -webkit-text-stroke: 0.03vw #fff;
+  color: transparent;
+  font-weight: 500;
+  text-transform: uppercase;
+  display: block;
+  flex-shrink: 0;
+  margin: 0;
+  padding-right: 2vw;
+}
+#main #page5 .marquee .elem2 h1 span {
+  font-style: italic;
+  -webkit-text-stroke: 0.03vw #fff;
+  color: transparent;
+  font-weight: 500;
+}
+#main #footer {
+  padding-left: 29vw;
+  height: 90vh;
+  width: 100%;
+}
+#main #footer .underline {
+  height: 2px;
+  width: 95%;
+  background-color: #fff;
+  margin: 4vw 0;
+}
+#main #footer h1 {
+  font-size: 6rem;
+  text-transform: uppercase;
+  font-family: "Gilroy-Regular";
+  position: relative;
+}
+#main #footer h1::before {
+  content: "04";
+  position: absolute;
+  font-weight: 500;
+  font-size: 3rem;
+  left: -13%;
+  font-style: italic;
+}
+#main #footer h5 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: gray;
+  margin-top: -4%;
+}
+#main #footer #footer-div {
+  font-size: 2rem;
+  display: flex;
+  justify-self: flex-start;
+  gap: 14vw;
+}
+#main #footer #footer-div h6 {
+  font-size: 0.8vw;
+  margin-bottom: 0.7vw;
+  text-transform: uppercase;
+}
+#main #footer #footer-div h5 {
+  font-size: 1.5vw;
+  color: white;
+}
+
+@keyframes scrollAnime {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }/*# sourceMappingURL=style12.css.map */

@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Gilroy-Regular";
+    font-family: 'Gilroy-Regular';
     color: white;
 }
 
@@ -13,7 +13,7 @@ body {
 }
 
 // body{
-//     background: red; !important
+
 // }
 
 // loader css code
@@ -21,7 +21,7 @@ body {
     height: 3vw;
     width: 3vw;
     border-radius: 50%;
-    border: 0.8px solid rgb(161, 160, 160);
+    border: 0.2vw solid rgb(161, 160, 160);
     mix-blend-mode: difference;
     position: fixed;
     z-index: 9999;
@@ -108,15 +108,19 @@ body {
     }
 }
 
+body {
+    overflow-x: hidden;
+}
 
 #main {
     position: relative;
-    background-color: #0b0b0b;
+    background-color: #212020;
 
     #page1 {
         height: 100vh;
         width: 100%;
         background-color: #212020;
+        position: relative;
 
         #nav {
             padding: 2vw 6vw;
@@ -144,20 +148,34 @@ body {
             }
         }
 
+        #index1 {
+            width: fit-content;
+            position: absolute;
+            left: 20%;
+
+            h4 {
+                font-size: 3rem;
+                font-style: italic;
+                font-weight: 500;
+            }
+        }
+
         .intro-lines {
             width: fit-content;
             height: fit-content;
             margin-left: 30vw;
             // background-color: red;
             line-height: 6.4vw;
-            overflow: hidden;
+            overflow-y: hidden;
             display: flex;
             align-items: center;
             position: relative;
             z-index: 9999;
+            overflow-x: visible;
+
 
             &:nth-child(2) {
-                margin-top: 10vh;
+                margin-top: 18vh;
             }
 
             h1,
@@ -168,23 +186,29 @@ body {
             }
 
             h2 {
+                font-size: 4.7rem;
+                text-transform: uppercase;
+                font-weight: 600;
+
                 border-bottom: 0.5vw solid white;
                 padding-bottom: 0.4vw;
                 line-height: 7vw;
-                font-weight: 600;
+                z-index: 999999 ;
 
                 transition: color 0.3s ease,
-                    // -webkit-text-stroke 0.3s ease,
+                    -webkit-text-stroke 0.3s ease,
                     border-color 0.3s ease;
 
                 &:hover {
-                    -webkit-text-stroke: 0.5px #fff;
+                    -webkit-text-stroke: 0.03vw #fff;
                     color: transparent;
+                    font-weight: 500;
                     border-bottom-color: transparent;
                 }
             }
         }
     }
+
 
     #page2 {
         padding-top: 12vh;
@@ -247,6 +271,7 @@ body {
         background-color: #212020;
         position: relative;
         padding-top: 5vh;
+        padding-left: 2vw;
 
         #page4-content {
             width: 72vw;
@@ -257,6 +282,15 @@ body {
             h1 {
                 font-size: 7vw;
                 text-transform: uppercase;
+
+                &::before {
+                    content: "03";
+                    position: absolute;
+                    font-weight: 500;
+                    font-size: 3rem;
+                    left: -13%;
+                    font-style: italic;
+                }
             }
 
             .underline {
@@ -321,9 +355,140 @@ body {
     }
 
     #page5 {
-        min-height: 100vh;
+        min-height: 90vh;
         width: 100%;
-        background-color: black;
+        background-color: #212020;
         position: relative;
+
+        .marquee {
+            width: 100%;
+            overflow: hidden;
+
+            .elem {
+                display: flex;
+                width: max-content;
+                flex-shrink: 0;
+                animation: scrollAnime 15s linear infinite;
+                will-change: transform;
+                margin-bottom: 1vw;
+
+                h1 {
+                    white-space: nowrap;
+                    font-size: 7vw;
+                    -webkit-text-stroke: 0.03vw #fff;
+                    color: transparent;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    display: block;
+                    flex-shrink: 0;
+                    margin: 0;
+                    padding-right: 2vw;
+
+                    span {
+                        font-style: italic;
+                        -webkit-text-stroke: 0.03vw #fff;
+                        color: transparent;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .elem2 {
+                display: flex;
+                width: max-content;
+                flex-shrink: 0;
+                animation: scrollAnime 15s linear infinite;
+                animation-direction: reverse;
+                will-change: transform;
+                margin-bottom: 1vw;
+
+                h1 {
+                    white-space: nowrap;
+                    font-size: 7vw;
+                    -webkit-text-stroke: 0.03vw #fff;
+                    color: transparent;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    display: block;
+                    flex-shrink: 0;
+                    margin: 0;
+                    padding-right: 2vw;
+
+                    span {
+                        font-style: italic;
+                        -webkit-text-stroke: 0.03vw #fff;
+                        color: transparent;
+                        font-weight: 500;
+                    }
+                }
+            }
+        }
+
+
+    }
+
+    #footer {
+        padding-left: 29vw;
+        height: 90vh;
+        width: 100%;
+        // background-color: red;
+
+        .underline {
+            height: 2px;
+            width: 95%;
+            background-color: #fff;
+            margin: 4vw 0;
+        }
+
+        h1 {
+            font-size: 6rem;
+            text-transform: uppercase;
+            font-family: "Gilroy-Regular";
+            position: relative;
+
+            &::before {
+                content: "04";
+                position: absolute;
+                font-weight: 500;
+                font-size: 3rem;
+                left: -13%;
+                font-style: italic;
+            }
+        }
+
+        h5 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: gray;
+            margin-top: -4%;
+        }
+
+        #footer-div {
+            font-size: 2rem;
+            display: flex;
+            justify-self: flex-start;
+            gap: 14vw;
+
+            h6 {
+                font-size: 0.8vw;
+                margin-bottom: 0.7vw;
+                text-transform: uppercase;
+            }
+
+            h5 {
+                font-size: 1.5vw;
+                color: white;
+            }
+        }
+    }
+}
+
+@keyframes scrollAnime {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
     }
 }
