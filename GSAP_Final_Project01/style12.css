@@ -220,8 +220,125 @@ body {
 #main #page3 {
   min-height: 100vh;
   width: 100%;
-  background-color: black;
+  margin-bottom: -5vh;
   position: relative;
+  width: 100%;
+  position: relative;
+  padding: 17vh 2vw;
+}
+#main #page3 h1 {
+  font-size: 7vw;
+  text-transform: uppercase;
+  position: relative;
+  margin-left: 28vw;
+}
+#main #page3 h1::before {
+  content: "02";
+  position: absolute;
+  font-weight: 500;
+  font-size: 3rem;
+  left: -11%;
+  font-style: italic;
+}
+#main #page3 .underline {
+  height: 2px;
+  width: 95%;
+  background-color: #fff;
+  margin-left: 28vw;
+}
+#main #page3 #img-div-container {
+  padding: 1vw;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3vw;
+  justify-content: flex-start;
+}
+#main #page3 #img-div-container .img-div {
+  height: 38vw;
+  width: 27vw;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#main #page3 #img-div-container .img-div:nth-child(1) {
+  height: 29vw;
+  width: 22vw;
+}
+#main #page3 #img-div-container .img-div img {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+#main #page3 #img-div-container .page3-circle1 {
+  height: 20vw;
+  width: 20vw;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 36vh;
+  margin-left: 10vw;
+  position: relative;
+}
+#main #page3 #img-div-container .page3-circle1:hover .circle-in {
+  scale: 1;
+  cursor: pointer;
+}
+#main #page3 #img-div-container .page3-circle1:hover p {
+  scale: 1;
+}
+#main #page3 #img-div-container .page3-circle1 i {
+  font-size: 3.5rem;
+}
+#main #page3 #img-div-container .page3-circle2 {
+  height: 20vw;
+  width: 20vw;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+#main #page3 #img-div-container .page3-circle2:hover .circle-in {
+  scale: 1;
+  cursor: pointer;
+}
+#main #page3 #img-div-container .page3-circle2:hover p {
+  scale: 1;
+}
+#main #page3 #img-div-container .page3-circle2 i {
+  font-size: 3.5rem;
+  rotate: -45deg;
+}
+#main #page3 #img-div-container .circle-in {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scale: 0;
+  border-radius: 50%;
+  transition: all ease 0.3s;
+}
+#main #page3 #img-div-container .circle-in p {
+  font-size: 0.95vw;
+  color: black;
+  width: 70%;
+  scale: 0;
+  font-weight: 500;
+  transition: all ease 0.3s;
 }
 #main #page4 {
   min-height: 100vh;
@@ -403,6 +520,11 @@ body {
 #main #footer #footer-div h5 {
   font-size: 1.5vw;
   color: white;
+}
+
+._canvas_container {
+  z-index: 999999 !important;
+  pointer-events: none;
 }
 
 @keyframes scrollAnime {
